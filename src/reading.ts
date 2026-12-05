@@ -50,6 +50,13 @@ import {
 /** The class every rendered citation carries, for styles.css to reach. */
 export const RENDERED_CLASS = "citation-suite-citation";
 
+/**
+ * The class of a block of a footnote's text that live preview draws rendered
+ * (`src/live.ts`). It draws the citations in it itself, from the note as the
+ * editor has it written, so reading view's post processor leaves it alone.
+ */
+export const FOOTNOTE_BLOCK_CLASS = "citation-suite-footnote-block";
+
 /** The class a key Zotero has no source for is marked with. */
 export const MISSING_CLASS = "citation-suite-citation-missing";
 
@@ -197,7 +204,7 @@ interface CitingNode {
 function decorateNode(
 	{ node, groups }: CitingNode,
 	rendered: Map<CitationGroup, RenderedCitation | null>,
-	context: ReadingContext,
+	context: Pick<ReadingContext, "renderer" | "tooltip" | "markMissing">,
 	library: LibraryRef
 ): void {
 	const text = node.nodeValue ?? "";
@@ -285,6 +292,9 @@ export async function renderCitations(
 	ctx: MarkdownPostProcessorContext,
 	context: ReadingContext
 ): Promise<void> {
+	if (el.closest(`.${FOOTNOTE_BLOCK_CLASS}`)) {
+		return;
+	}
 	const textNodes = citableTextNodes(el);
 	if (textNodes.length === 0) {
 		return;
@@ -387,5 +397,35 @@ async function renderInNote(
 			const match = matches[index];
 			rendered.set(group, match ? (written.get(match) ?? null) : null);
 		});
+	}
+}
+
+/**
+ * Draws the citations of an element live preview rendered a piece of the note
+ * into: each is found among `citations`, the piece's citations as the note
+ * reads them, and drawn as `rendered` has it — or, if it is not written, has
+ * its missing keys marked, as anywhere else.
+ */
+export function drawCitations(
+	root: HTMLElement,
+	citations: NoteCitation[],
+	rendered: (RenderedCitation | null)[],
+	labels: LocatorLabels,
+	library: LibraryRef,
+	context: Pick<ReadingContext, "renderer" | "tooltip" | "markMissing">
+): void {
+	const nodes: CitingNode[] = citableTextNodes(root).map((node) => ({
+		node,
+		groups: parseGroups(node.nodeValue ?? "", labels),
+		inFootnotes: true,
+	}));
+	const groups = nodes.flatMap((entry) => entry.groups);
+	const written = new Map(citations.map((citation, index) => [citation, rendered[index]]));
+	const drawn = new Map<CitationGroup, RenderedCitation | null>();
+	matchCitations(groups, citations).forEach((match, index) => {
+		drawn.set(groups[index], match ? (written.get(match) ?? null) : null);
+	});
+	for (const entry of nodes) {
+		decorateNode(entry, drawn, context, library);
 	}
 }

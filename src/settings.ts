@@ -79,6 +79,7 @@ const PREVIEW_KEYS = new Set([
 
 /** The settings that change how the citations already drawn look. */
 const REDRAW_KEYS = new Set([
+	"footnoteBlocks",
 	"citationTooltips",
 	"citationTooltipDelay",
 	"markMissingKeys",
@@ -747,6 +748,11 @@ export class CitationSuiteSettingTab extends PluginSettingTab {
 						desc: t.SETTING_FOOTNOTE_CURSOR_DESC,
 						visible: () => !this.plugin.settings.footnotePopover,
 						control: { type: "toggle", key: "footnoteCursorToText" },
+					},
+					{
+						name: t.SETTING_FOOTNOTE_BLOCKS_NAME,
+						desc: t.SETTING_FOOTNOTE_BLOCKS_DESC,
+						control: { type: "toggle", key: "footnoteBlocks" },
 					},
 					this.resetNoteFootnotesSetting(),
 				],

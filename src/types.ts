@@ -143,6 +143,12 @@ export interface CitationSuiteSettings {
 	 */
 	footnoteCursorToText: boolean;
 	/**
+	 * Draw the blocks past a footnote's first paragraph that Obsidian's editor
+	 * misreads — a quotation, a paragraph indented a space too far — in live
+	 * preview as pandoc reads them. See `footnoteBlockField` in `src/live.ts`.
+	 */
+	footnoteBlocks: boolean;
+	/**
 	 * The footnote settings a note has of its own, by the note's path: only the
 	 * fields set for it, the rest following the settings above. See
 	 * `src/noteFootnotes.ts`.
@@ -185,6 +191,7 @@ export const DEFAULT_SETTINGS: CitationSuiteSettings = {
 	// What Obsidian's own "Insert footnote" command does.
 	footnotePopover: true,
 	footnoteCursorToText: true,
+	footnoteBlocks: true,
 	noteFootnotes: {},
 	minimizeZotero: false,
 	dismissedChangelogVersion: "",

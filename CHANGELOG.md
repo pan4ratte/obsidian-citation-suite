@@ -1,6 +1,13 @@
 # Changelog
 
 
+## 2.5.0
+
+### New options
+
+* **Rendering quotes and paragraphs inside footnotes as in Pandoc.** Quotes and paragraphs inside footnotes are now rendered in Live Preview the same way as in Reading view and in a Pandoc export. Obsidian used to render a quote in a footnote as text with a `>`, and a paragraph indented a space further than usual as code. The option is on by default.
+
+
 ## 2.4.0
 
 ### New options

@@ -94,6 +94,82 @@ footnote's text (`inFootnoteText`).
   `[ ] ^ \ |`**, and cleaned of the same when a label is built, because
   `validate` does not stop a hand-edited `data.json`.
 
+### A footnote's further blocks in live preview
+
+Pandoc takes a footnote's indent — four spaces or a tab — off every line past
+its first paragraph and reads what is left as a document of its own:
+`    > text` is a quotation, `     text` (one space over) a paragraph, and only
+four more spaces make code. Reading view reads them the same way (checked in
+1.15.1). Obsidian's editor does not: a quotation there stays `> text` on a
+footnote line, a line one to three spaces past the indent, or after a line of
+nothing but spaces, is taken for indented code, and so is everything after it;
+a lazy line under a tabbed paragraph falls out of the footnote, and code eight
+spaces in is drawn as text. A paragraph indented exactly four spaces or a tab
+it reads correctly.
+
+- **`footnoteBlocks` in `src/footnote.ts` (pure) lists the blocks** past each
+  footnote's first paragraph — runs of lines between blank ones, inside the
+  text `definitionBlocks` reads — with the indent taken off (`markdown`), the
+  indent itself, and what pandoc makes of the block: `text`, `quote` or
+  `code`.
+- **`footnoteBlockField` in `src/live.ts` draws a block Obsidian misreads**,
+  in live preview only, as reading view would: `MarkdownRenderer.render` into
+  a `cm-embed-block` (Obsidian's own rendered blocks carry it, and it sets the
+  text to wrap as rendered text does), after the indent as written in a span
+  carrying `cm-indent`, which gives it the width and the guide of Obsidian's
+  own indented lines — except beside a quotation, whose own line the guide
+  would double; that span keeps the width (`min-width: var(--list-indent)`)
+  alone. A quotation's `> ` is written out too, in transparent text, with the
+  quote's line drawn as an inset shadow on it and the rendered blockquote's
+  own border and padding taken off. That way the rendered text starts where
+  the source's text starts, and the line stands where the `>` stood, so
+  putting the cursor in the block moves nothing. It is a state field because
+  a widget standing for whole lines may not come from a view plugin.
+- **The `footnoteBlocks` setting turns all of this off** (on by default, a
+  toggle in the tab's footnote group). It is in `REDRAW_KEYS`, so a change
+  reconfigures the editors, and the field, rebuilt on that, draws nothing
+  while it is off.
+- **A line of nothing but spaces just above such a block** is marked
+  `citation-suite-footnote-gap` and set in the footnote's size. Obsidian
+  takes it out of the footnote and leaves it in the body's size. Its indent
+  guide is placed in `em` (`--indentation-guide-editing-indent`), so it would
+  stand to the right of the block's.
+- **A block the selection touches shows its source.** On its lines Obsidian
+  draws as code, and only on those, the field puts a line decoration,
+  `citation-suite-footnote-source`. styles.css takes the code look off them
+  and sets them in the footnote's size. A line Obsidian reads as a footnote's
+  keeps its own look and hanging indent, and marking it would push it out of
+  place. The `sourceHang` view plugin measures, with `coordsAtPos`, how far
+  the text of each marked line stands from its start, past the indent, up to
+  three spaces and a `> `. It sets that width as `--citation-suite-hang`, so
+  the wrapped lines hang under the text: the line is padded by it, and its
+  first `.cm-indent` is drawn back by a negative margin (`text-indent` fails
+  Stylelint's browser-support rule). The measure is dropped on every edit and
+  taken again in the next measure cycle. Its dispatch waits for a
+  `setTimeout`, since a view may not be updated during an update.
+- **"Misreads" is read off Obsidian's syntax tree**, line by line: a `quote`
+  block whose first line has no node naming a quote; a `text` block with an
+  `hmd-indented-code` node on any line, or whose first line is a footnote's
+  (`HyperMD-footnote`) and a later one — a lazy line — is not; a `code` block
+  (eight spaces in) with a line Obsidian draws as text, which it does inside
+  a footnote. A block Obsidian draws right is left to it, and
+  should Obsidian start drawing quotes in footnotes, the plugin stops. A block
+  past `syntaxTree(state).length` is not judged until the tree reaches it;
+  the field is rebuilt whenever the tree changes.
+- **The block's citations are drawn by `drawCitations` in `src/reading.ts`**,
+  from the note as the editor has it written: the field asks
+  `writtenCitations` as the view plugin does (`current()` answers the second
+  ask from its cache), and the citations found in the rendered block are
+  matched among the block's by signature. Reading view's post processor is
+  handed the block's element too — `MarkdownRenderer.render` passes the
+  container itself — and skips anything inside `FOOTNOTE_BLOCK_CLASS`, since
+  without section info it would match the block against the note's body. The
+  widget's `eq` compares a signature of everything its citations are drawn
+  from, missing and renamed keys included.
+
+The footnote popover and Obsidian's hover preview of a footnote render it as
+reading view does, so they need nothing.
+
 ### A note's own footnote settings
 
 `src/noteFootnoteModal.ts` draws five of the tab's footnote rows — the toggle,

@@ -5,7 +5,7 @@
 | Command | What it does |
 |---------|-------------|
 | `npm run dev` | esbuild watch mode (no typecheck) |
-| `npm test` | Vitest — 401 tests, all passing |
+| `npm test` | Vitest — 404 tests, all passing |
 | `npm run lint` / `npm run lint:fix` | ESLint (`lint:ts`) and Stylelint (`lint:css`) with the official Obsidian rulesets |
 | `npm run build` | `tsc -noEmit -skipLibCheck && node esbuild.config.mjs production` |
 | `npm run screenshots` | Retakes the README screenshots in a separate Obsidian ([docs/screenshots.md](docs/screenshots.md)) |
@@ -73,7 +73,10 @@ them that are easiest to break:
   pure, and both of its edits go in one `editor.transaction`. Inserting never
   renumbers: that is `renumber-footnotes`'s job. Every reader of a footnote
   setting goes through `noteFootnoteSettings`. The footnote rows are drawn
-  whatever the toggle says.
+  whatever the toggle says. A block of a footnote's text that Obsidian's
+  editor reads otherwise than pandoc is drawn rendered by
+  `footnoteBlockField`, a state field, judged by Obsidian's syntax tree;
+  reading view's post processor leaves `FOOTNOTE_BLOCK_CLASS` alone.
 - **The bibliography pane**
   ([docs/bibliography-pane.md](docs/bibliography-pane.md)). The "put in the
   sidebar once" flag lives in the vault's local storage, never `data.json`.
@@ -119,7 +122,7 @@ src/
   cayw.ts           — the Better BibTeX CAYW client: probe, Zotero check, pick, parse
   sourceModal.ts    — the citation window for a file library: pills, pages, a group
   pandoc.ts         — citations → pandoc syntax (pure; no Obsidian, no network)
-  footnote.ts       — a citation as a footnote: label, numbering, placement (pure)
+  footnote.ts       — a citation as a footnote: label, numbering, placement, a text's blocks (pure)
   noteFootnotes.ts  — a note's own footnote settings: in force, read, moved, dropped (pure)
   noteFootnoteModal.ts — the modal those settings are set in
   confirmModal.ts   — a question asked before something that cannot be undone
@@ -128,7 +131,7 @@ src/
   citationSession.ts — one citeproc engine kept in step with a note, citation by citation
   noteRendering.ts  — the queue and cache every view writes a note's citations through
   render.ts         — citeproc: items, engines, tooltips, the bibliography, library search
-  live.ts           — live preview: styled citations and missing-key marks
+  live.ts           — live preview: styled citations, missing-key marks, footnote blocks Obsidian misreads
   reading.ts        — reading view: the same, block by block
   suggestion.ts     — key suggestions: trigger, insertion, ranking (pure)
   bibtex.ts         — a `.bib` read the way pandoc reads one (pure)

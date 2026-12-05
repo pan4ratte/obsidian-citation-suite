@@ -559,6 +559,74 @@ export function footnoteLayout(
 	return { anchors, definitions };
 }
 
+/** What a block of a footnote's text is to pandoc. */
+export type FootnoteBlockKind = "text" | "quote" | "code";
+
+/**
+ * A block of a footnote's text past its first paragraph: a run of lines with
+ * blank lines around it, indented under the footnote.
+ */
+export interface FootnoteBlock {
+	/** The start of its first line and the end of its last, as offsets into the note. */
+	from: number;
+	to: number;
+	kind: FootnoteBlockKind;
+	/** The block as pandoc reads it: with the footnote's indent taken off every line. */
+	markdown: string;
+	/** The indent taken off its first line. */
+	indent: string;
+}
+
+/**
+ * Every block of every footnote's text past its first paragraph, as pandoc
+ * reads it. Pandoc takes the footnote's indent — four spaces or a tab — off
+ * each line and reads what is left as a document of its own: `     > quote`
+ * is a quotation, and `     text`, one space over, is a paragraph. Only what is
+ * indented four more is code.
+ */
+export function footnoteBlocks(
+	text: string,
+	prose: string = proseOf(text)
+): FootnoteBlock[] {
+	const lines = text.split("\n");
+	const lineStarts: number[] = [];
+	let offset = 0;
+	for (const line of lines) {
+		lineStarts.push(offset);
+		offset += line.length + 1;
+	}
+	const blocks: FootnoteBlock[] = [];
+	for (const definition of definitionBlocks(lines, prose.split("\n"))) {
+		let i = definition.start;
+		// The first paragraph runs on from the label's line.
+		while (i <= definition.end && !BLANK.test(lines[i])) {
+			i++;
+		}
+		while (i <= definition.end) {
+			if (BLANK.test(lines[i])) {
+				i++;
+				continue;
+			}
+			const start = i;
+			while (i <= definition.end && !BLANK.test(lines[i])) {
+				i++;
+			}
+			const own = lines
+				.slice(start, i)
+				.map((line) => (line.startsWith("\t") ? line.slice(1) : line.replace(/^ {1,4}/, "")));
+			const first = own[0];
+			blocks.push({
+				from: lineStarts[start],
+				to: lineStarts[i - 1] + lines[i - 1].length,
+				kind: CONTINUATION.test(first) ? "code" : /^ {0,3}>/.test(first) ? "quote" : "text",
+				markdown: own.join("\n"),
+				indent: lines[start].slice(0, lines[start].length - first.length),
+			});
+		}
+	}
+	return blocks;
+}
+
 export interface FootnoteRenumbering {
 	/** The edits, in offsets into the text as it was before any of them. */
 	changes: TextChange[];

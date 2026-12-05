@@ -78,6 +78,8 @@ export default {
 	SETTING_FOOTNOTE_POPOVER_DESC: "You can fill in the footnote's text in a popup next to its anchor, without scrolling to the footnote's body.",
 	SETTING_FOOTNOTE_CURSOR_NAME: "Move the cursor to the footnote text once the citation is inserted",
 	SETTING_FOOTNOTE_CURSOR_DESC: "The cursor will be placed at the end of the footnote's body, so you can keep typing right after the citation. When turned off, the cursor stays after the footnote anchor.",
+	SETTING_FOOTNOTE_BLOCKS_NAME: "Render quotes and paragraphs in footnotes the way pandoc does",
+	SETTING_FOOTNOTE_BLOCKS_DESC: "In live preview, quotes and paragraphs inside footnotes will be rendered as in reading view and in a pandoc export.",
 	SETTING_NOTE_FOOTNOTES_RESET_NAME: "Reset the individual footnote settings of every note",
 	SETTING_NOTE_FOOTNOTES_RESET_DESC: "After the reset, every note with individual footnote settings will use the global settings again.",
 	SETTING_NOTE_FOOTNOTES_RESET_BUTTON: "Reset",

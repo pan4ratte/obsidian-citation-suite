@@ -1182,6 +1182,88 @@ body.citation-suite-citation-italic .citation-suite-citation em {
 	text-underline-offset: 0.05em;
 }
 
+/*
+ * A block of a footnote's text that live preview draws rendered, because
+ * Obsidian's editor reads it otherwise than pandoc (`src/live.ts`): the
+ * footnote's indent as it is written, then the block, in the size Obsidian
+ * gives a footnote's lines. The block stands between blank lines of the note,
+ * which are the space around it, so what is rendered takes none of its own.
+ */
+.citation-suite-footnote-block {
+	font-size: var(--footnote-size);
+}
+
+.citation-suite-footnote-row {
+	display: flex;
+}
+
+.citation-suite-footnote-indent {
+	flex: none;
+	min-width: var(--list-indent);
+	white-space: pre;
+}
+
+.citation-suite-footnote-body {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.citation-suite-footnote-body > * {
+	margin-block: 0;
+}
+
+/* A quotation's `>` kept on the line, invisible, with the quote's line at its
+   edge, as Obsidian draws its own; the rendered quotation then draws neither
+   line nor indent of its own. The line is a shadow, which takes no room. */
+.citation-suite-footnote-spacing {
+	flex: none;
+	white-space: pre;
+}
+
+.citation-suite-footnote-marker {
+	flex: none;
+	color: transparent;
+	white-space: pre;
+	box-shadow: inset var(--blockquote-border-thickness) 0 0 var(--blockquote-border-color);
+}
+
+.citation-suite-footnote-row.mod-quote .citation-suite-footnote-body > blockquote {
+	padding-inline-start: 0;
+	border-inline-start: none;
+}
+
+/* The same block while the cursor is in it: its source, which Obsidian takes
+   for indented code, set as the footnote's other lines are — wrapped lines
+   hung under the text, past the indent and a quotation's `>`. Obsidian works
+   that out for its own lines alone; `src/live.ts` measures it for these into
+   `--citation-suite-hang`. The line is padded by it, and its first element,
+   the indent written, is drawn back into the padding. */
+.cm-s-obsidian .cm-line.citation-suite-footnote-source {
+	padding-inline-start: var(--citation-suite-hang, var(--list-indent));
+	font-size: var(--footnote-size);
+}
+
+/* A line of only spaces above such a block, which Obsidian leaves in the
+   body's size: in the footnote's, its indent guide, placed in `em`, stands
+   where the block's does. */
+.cm-s-obsidian .cm-line.citation-suite-footnote-gap {
+	font-size: var(--footnote-size);
+}
+
+.cm-s-obsidian .citation-suite-footnote-source > .cm-indent:first-child {
+	margin-inline-start: calc(-1 * var(--citation-suite-hang, var(--list-indent)));
+}
+
+.cm-s-obsidian .citation-suite-footnote-source span.cm-inline-code {
+	padding: 0;
+	border-width: 0;
+	border-radius: 0;
+	background-color: transparent;
+	color: inherit;
+	font-family: inherit;
+	font-size: inherit;
+}
+
 /* ─────────────────────────────────────────────────────────────────────────────
    Confirmation dialog
    ────────────────────────────────────────────────────────────────────────── */

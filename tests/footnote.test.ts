@@ -3,6 +3,7 @@ import {
 	FootnoteEdit,
 	footnoteEdit,
 	footnoteLabel,
+	footnoteBlocks,
 	footnoteLayout,
 	FootnoteOptions,
 	fromRoman,
@@ -439,5 +440,89 @@ describe("footnoteLayout", () => {
 	it("reads no footnote out of code", () => {
 		const text = "```\n[^1]: not a footnote [^2]\n```\nText.";
 		expect(footnoteLayout(text)).toEqual({ anchors: [], definitions: [] });
+	});
+});
+
+describe("footnoteBlocks", () => {
+	const blocks = (text: string) =>
+		footnoteBlocks(text).map(({ from, to, kind, markdown, indent }) => ({
+			source: text.slice(from, to),
+			kind,
+			markdown,
+			indent,
+		}));
+
+	it("reads a footnote's further blocks as pandoc does, one space over or not", () => {
+		const text = [
+			"Text.[^53]",
+			"",
+			"[^53]: First paragraph,",
+			"lazy line.",
+			"",
+			"    > A quotation",
+			"    > in two lines.",
+			"",
+			"     One space over, see [@doe2020, p. 5].",
+			"     ",
+			"     > Quoted again.",
+			"",
+			"Body text.",
+		].join("\n");
+		expect(blocks(text)).toEqual([
+			{
+				source: "    > A quotation\n    > in two lines.",
+				kind: "quote",
+				markdown: "> A quotation\n> in two lines.",
+				indent: "    ",
+			},
+			{
+				source: "     One space over, see [@doe2020, p. 5].",
+				kind: "text",
+				markdown: " One space over, see [@doe2020, p. 5].",
+				indent: "    ",
+			},
+			{
+				source: "     > Quoted again.",
+				kind: "quote",
+				markdown: " > Quoted again.",
+				indent: "    ",
+			},
+		]);
+	});
+
+	it("takes a tab for the indent, keeps lazy lines, and reads four more as code", () => {
+		const text = [
+			"[^a]: First.",
+			"",
+			"\tTabbed paragraph",
+			"lazy line.",
+			"",
+			"        code();",
+		].join("\n");
+		expect(blocks(text)).toEqual([
+			{
+				source: "\tTabbed paragraph\nlazy line.",
+				kind: "text",
+				markdown: "Tabbed paragraph\nlazy line.",
+				indent: "\t",
+			},
+			{ source: "        code();", kind: "code", markdown: "    code();", indent: "    " },
+		]);
+	});
+
+	it("finds nothing in a footnote of one paragraph, or past where one ends", () => {
+		const text = [
+			"[^a]: Only this,",
+			"    and this lazy line.",
+			"",
+			"> A quotation of the body.",
+			"",
+			"[^b]: Second.",
+			"",
+			"# Heading",
+			"",
+			"    Code of the body.",
+		].join("\n");
+		expect(blocks(text)).toEqual([]);
 	});
 });

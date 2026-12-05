@@ -1,6 +1,7 @@
 import {
 	Editor,
 	MarkdownFileInfo,
+	MarkdownRenderer,
 	MarkdownView,
 	Menu,
 	Notice,
@@ -202,6 +203,9 @@ export default class CitationSuitePlugin extends Plugin {
 				...citations,
 				styleFor: (path) => this.noteStyles.current(path)?.ref,
 				onStyleChange,
+				footnoteBlocks: () => this.settings.footnoteBlocks,
+				renderMarkdown: (markdown, el, path, component) =>
+					MarkdownRenderer.render(this.app, markdown, el, path, component),
 			})
 		);
 		// A note's `csl` or `lang` is read from its metadata, which Obsidian
