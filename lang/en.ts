@@ -13,6 +13,8 @@ export default {
 	COMMAND_INSERT_CITATION: "Insert citation",
 	COMMAND_INSERT_FOOTNOTE: "Insert footnote without a citation",
 	COMMAND_RENUMBER_FOOTNOTES: "Renumber footnotes in order",
+	COMMAND_CITATIONS_TO_FOOTNOTES: "Move citations from the text into footnotes",
+	COMMAND_FOOTNOTES_TO_CITATIONS: "Move citations from footnotes into the text",
 	COMMAND_NOTE_FOOTNOTE_SETTINGS: "Footnote settings for the current note",
 	COMMAND_SHOW_BIBLIOGRAPHY: "Show bibliography",
 	COMMAND_SHOW_CHANGELOG: "View changelog",
@@ -29,6 +31,11 @@ export default {
 	NOTICE_NO_FOOTNOTES: "This note has no footnotes.",
 	NOTICE_FOOTNOTES_IN_ORDER: "The footnotes are already numbered in order.",
 	NOTICE_FOOTNOTES_RENUMBERED: "Footnotes renumbered in order.",
+	// The count is written after the string.
+	NOTICE_CITATIONS_TO_FOOTNOTES: "Citations moved into footnotes:",
+	NOTICE_FOOTNOTES_TO_CITATIONS: "Footnotes moved into the text:",
+	NOTICE_NO_CITATIONS_TO_MOVE: "The note or the selection has no citations that can be moved into footnotes.",
+	NOTICE_NO_FOOTNOTES_TO_MOVE: "The note or the selection has no footnotes that hold only a citation.",
 	NOTICE_NOTE_FOOTNOTES_RESET: "The footnote settings of every note were reset to the general settings.",
 
 	// ─── Settings ────────────────────────────────────────────────────────────
@@ -72,6 +79,8 @@ export default {
 	SETTING_FOOTNOTE_PREFIX_DESC: "Added to the footnote label before the number: for example, n turns [^1] into [^n1].",
 	SETTING_FOOTNOTE_SUFFIX_NAME: "Text after the footnote number",
 	SETTING_FOOTNOTE_SUFFIX_DESC: "Added to the footnote label after the number: for example, -cite turns [^1] into [^1-cite].",
+	SETTING_FOOTNOTE_AFTER_PUNCTUATION_NAME: "Put the footnote mark after punctuation",
+	SETTING_FOOTNOTE_AFTER_PUNCTUATION_DESC: "When the command moves citations from the text into footnotes, the footnote mark goes after a full stop or a comma, as Pandoc puts it (text.[^1]). When turned off, it goes before them (text[^1]), as some typesetting traditions require.",
 	SETTING_FOOTNOTE_KEEP_NAMED_NAME: "Do not edit named footnotes when renumbering",
 	SETTING_FOOTNOTE_KEEP_NAMED_DESC: "The command that fixes footnote numbering will not edit named footnotes. For example, the footnote [^kuhn] will be left as it is.",
 	SETTING_FOOTNOTE_POPOVER_NAME: "Open the new footnote's text in a popup",

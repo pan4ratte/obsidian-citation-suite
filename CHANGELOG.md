@@ -6,6 +6,7 @@
 ### New options
 
 * **Rendering quotes and paragraphs inside footnotes as in Pandoc.** Quotes and paragraphs inside footnotes are now rendered in Live Preview the same way as in Reading view and in a Pandoc export. Obsidian used to render a quote in a footnote as text with a `>`, and a paragraph indented a space further than usual as code. The option is on by default.
+* **Moving citations into footnotes and back.** Two new commands move every citation in the note or the selection from the text into footnotes and from footnotes into the text, placing spaces and punctuation by the rules of each, and renumber the footnotes. Whether the footnote mark goes after punctuation or before it is set by a new setting, which can also be set for a single note.
 
 
 ## 2.4.0

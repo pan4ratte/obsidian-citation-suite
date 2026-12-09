@@ -34,6 +34,8 @@ export function noteFootnoteSettings(
 		footnoteNumbering: own?.footnoteNumbering ?? settings.footnoteNumbering,
 		footnotePrefix: own?.footnotePrefix ?? settings.footnotePrefix,
 		footnoteSuffix: own?.footnoteSuffix ?? settings.footnoteSuffix,
+		footnoteAfterPunctuation:
+			own?.footnoteAfterPunctuation ?? settings.footnoteAfterPunctuation,
 	};
 }
 
@@ -49,6 +51,7 @@ export function hasNoteFootnoteSettings(
 function isValidValue(key: string, value: unknown): boolean {
 	switch (key) {
 		case "footnotes":
+		case "footnoteAfterPunctuation":
 			return typeof value === "boolean";
 		case "footnotePlacement":
 			return (FOOTNOTE_PLACEMENTS as unknown[]).includes(value);

@@ -734,6 +734,11 @@ export class CitationSuiteSettingTab extends PluginSettingTab {
 						t.SETTING_FOOTNOTE_SUFFIX_DESC
 					),
 					{
+						name: t.SETTING_FOOTNOTE_AFTER_PUNCTUATION_NAME,
+						desc: t.SETTING_FOOTNOTE_AFTER_PUNCTUATION_DESC,
+						control: { type: "toggle", key: "footnoteAfterPunctuation" },
+					},
+					{
 						name: t.SETTING_FOOTNOTE_KEEP_NAMED_NAME,
 						desc: t.SETTING_FOOTNOTE_KEEP_NAMED_DESC,
 						control: { type: "toggle", key: "footnoteKeepNamed" },

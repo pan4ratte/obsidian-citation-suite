@@ -26,6 +26,7 @@ describe("noteFootnoteSettings", () => {
 			footnoteNumbering: "arabic",
 			footnotePrefix: "n",
 			footnoteSuffix: "",
+			footnoteAfterPunctuation: true,
 		});
 	});
 
@@ -51,6 +52,7 @@ describe("noteFootnoteSettings", () => {
 			footnoteNumbering: "roman-upper",
 			footnotePrefix: "n",
 			footnoteSuffix: "",
+			footnoteAfterPunctuation: true,
 		});
 	});
 

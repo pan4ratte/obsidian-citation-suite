@@ -108,6 +108,8 @@ By default Obsidian assigns no hotkeys to the commands. To set them, go to *Sett
 | **Insert citation** | Opens Zotero's citation window and inserts the citation in Pandoc format. Selected text is replaced by the citation. Zotero notes picked in the window are inserted as Markdown text. Where the note reads its sources from a bibliography file, it opens a list of that file's sources instead, where every source picked can be given a page and several of them can be gathered into one citation. |
 | **Insert footnote without a citation** | Inserts an empty footnote following your footnote settings. |
 | **Renumber footnotes in order** | Renumbers the footnotes in the order they appear in the note. One undo reverts it. |
+| **Move citations from the text into footnotes** | Moves each citation in square brackets into a footnote of its own and renumbers the footnotes. With text selected, only the citations in it are moved. One undo reverts it. |
+| **Move citations from footnotes into the text** | Puts the footnotes that hold only a citation back into the text and renumbers the rest. With text selected, only the footnotes whose marks stand in it are moved. One undo reverts it. |
 | **Footnote settings for the current note** | Sets footnote settings for this note only. The same window opens from the note's context menu. |
 
 ## 3. How citations are written
@@ -167,6 +169,8 @@ The style and language in use are shown above the bibliography.
 ## 6. Automating footnotes
 
 Turn on **Automatically put citations in footnotes**, and citations go into footnotes: the `[^1]` anchor appears at the cursor, and `[^1]: [@doe2020, p. 33]` in the footnote text. The same section of the settings controls where the footnote text goes, how footnotes are numbered and where the cursor moves.
+
+A finished text can be moved to footnotes and back with the "Move citations from the text into footnotes" and "Move citations from footnotes into the text" commands. Spaces and punctuation are rearranged as they go: a citation in the text stands after a space and before the full stop — `text [@doe2020].` — while a footnote mark joins the word with no space and stands after the full stop — `text.[^1]` — or before it — `text[^1].`, as chosen in the **Put the footnote mark after punctuation** setting. Citations without brackets, such as `@doe2020 writes`, stay in the text, and footnotes with text of their own besides the citation stay in footnotes.
 
 You can also set footnote settings for a single note — with the "Footnote settings for the current note" command or from the note's context menu. Other notes keep using the general settings. A note keeps its settings when it is renamed or moved.
 

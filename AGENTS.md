@@ -5,7 +5,7 @@
 | Command | What it does |
 |---------|-------------|
 | `npm run dev` | esbuild watch mode (no typecheck) |
-| `npm test` | Vitest — 404 tests, all passing |
+| `npm test` | Vitest — 427 tests, all passing |
 | `npm run lint` / `npm run lint:fix` | ESLint (`lint:ts`) and Stylelint (`lint:css`) with the official Obsidian rulesets |
 | `npm run build` | `tsc -noEmit -skipLibCheck && node esbuild.config.mjs production` |
 | `npm run screenshots` | Retakes the README screenshots in a separate Obsidian ([docs/screenshots.md](docs/screenshots.md)) |
@@ -76,7 +76,9 @@ them that are easiest to break:
   whatever the toggle says. A block of a footnote's text that Obsidian's
   editor reads otherwise than pandoc is drawn rendered by
   `footnoteBlockField`, a state field, judged by Obsidian's syntax tree;
-  reading view's post processor leaves `FOOTNOTE_BLOCK_CLASS` alone.
+  reading view's post processor leaves `FOOTNOTE_BLOCK_CLASS` alone. Moving
+  citations into footnotes or back rewrites the spacing around them and
+  renumbers in the same edit.
 - **The bibliography pane**
   ([docs/bibliography-pane.md](docs/bibliography-pane.md)). The "put in the
   sidebar once" flag lives in the vault's local storage, never `data.json`.
@@ -118,11 +120,12 @@ was renamed with it, from `pan4ratte/obsidian-zoterik` to
 
 ```
 src/
-  main.ts           — Plugin class, 8 commands, note menus, the bibliography view, settings load/save
+  main.ts           — Plugin class, 10 commands, note menus, the bibliography view, settings load/save
   cayw.ts           — the Better BibTeX CAYW client: probe, Zotero check, pick, parse
   sourceModal.ts    — the citation window for a file library: pills, pages, a group
   pandoc.ts         — citations → pandoc syntax (pure; no Obsidian, no network)
   footnote.ts       — a citation as a footnote: label, numbering, placement, a text's blocks (pure)
+  footnoteConversion.ts — a note's citations moved into footnotes, and back into the text (pure)
   noteFootnotes.ts  — a note's own footnote settings: in force, read, moved, dropped (pure)
   noteFootnoteModal.ts — the modal those settings are set in
   confirmModal.ts   — a question asked before something that cannot be undone
@@ -185,6 +188,7 @@ tests/
   pandoc.test.ts    — the formatter, every form and every field
   cayw.test.ts      — parsing what the endpoint answers, incl. a real answer
   footnote.test.ts  — labels, roman numerals, and where a footnote's text goes
+  footnoteConversion.test.ts — spacing and punctuation either way, what is left, the round trip
   noteFootnotes.test.ts — a note's footnote settings over the tab's, and following renames
   noteCitations.test.ts — reading order, note numbers, matching a piece to its note
   citationSession.test.ts — incremental updates against a fresh citeproc engine

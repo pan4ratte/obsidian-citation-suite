@@ -94,6 +94,47 @@ footnote's text (`inFootnoteText`).
   `[ ] ^ \ |`**, and cleaned of the same when a label is built, because
   `validate` does not stop a hand-edited `data.json`.
 
+### Moving citations into footnotes and back
+
+The `citations-to-footnotes` and `footnotes-to-citations` commands hand the
+note to `citationsToFootnotes` and `footnotesToCitations` in
+`src/footnoteConversion.ts`, which is pure and tested. Both act on the
+selection, or the whole note with nothing selected, and work whatever the
+`footnotes` toggle says.
+
+- **The two have different spacing.** A citation in the text has a space
+  before it and the sentence's punctuation after it: `word [@doe].` An anchor
+  hangs on the word with no space, after the punctuation (`word.[^1]`) or
+  before it (`word[^1].`) as `footnoteAfterPunctuation` says — a note's own
+  setting, read through `noteFootnoteSettings` like the rest. The punctuation
+  moved is a run of `.,;:!?…`. Going back, a space is put before the citation
+  unless whitespace or an opening bracket (`OPENING`) is already there, and
+  the punctuation before the anchor goes after the citation, whichever side
+  it stood on. The space before a citation is kept when the line before it is
+  only a block's marks (`- [@doe]`), or a table's `|`.
+- **What moves into footnotes**: every bracketed group in the scope, its text
+  copied as written into the footnote, placed as `footnoteEdit` places a new
+  one. Left alone: a citation standing alone (author in text, meaningless in a
+  footnote), one in a footnote's text or an inline note `^[…]`, one in a
+  heading, anything `proseOf` empties. The groups are moved from the last to
+  the first, so a footnote's changes, which all lie after its anchor, never
+  move the groups still to go.
+- **What moves back**: a footnote whose whole text is citations — a final
+  full stop allowed, several groups merged into one with `; ` — with no code
+  or comment in it, anchored at least once, every anchor in the scope and none
+  in another footnote's text, and its label defined once. Every anchor gets
+  the citation. The text's lines go with the blank lines they would leave
+  doubled (`removalChange`), and the note keeps its final newline.
+- **Both renumber in the same edit** — the one place a footnote is put in
+  without `renumber-footnotes` being asked: a bulk move leaves the labels out
+  of order or with gaps, and the reader chose this when the command was
+  built. `footnoteKeepNamed` is honoured.
+- **One change, one undo.** The steps are made on strings and the result is
+  handed back as the single change between the note's common ends. A cursor
+  inside that change would be taken to its end, so the selection, or the
+  cursor, is carried through every step (`applyChanges` maps offsets) and set
+  after the transaction.
+
 ### A footnote's further blocks in live preview
 
 Pandoc takes a footnote's indent — four spaces or a tab — off every line past

@@ -109,6 +109,16 @@ export class NoteFootnoteModal extends Modal {
 			t.SETTING_FOOTNOTE_SUFFIX_DESC,
 			current.footnoteSuffix
 		);
+		new Setting(contentEl)
+			.setName(t.SETTING_FOOTNOTE_AFTER_PUNCTUATION_NAME)
+			.setDesc(t.SETTING_FOOTNOTE_AFTER_PUNCTUATION_DESC)
+			.addToggle((toggle) =>
+				toggle
+					.setValue(current.footnoteAfterPunctuation)
+					.onChange(
+						(value) => void this.set("footnoteAfterPunctuation", value)
+					)
+			);
 
 		const buttons = contentEl.createDiv("modal-button-container");
 		this.reset = new ButtonComponent(buttons)

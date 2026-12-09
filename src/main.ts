@@ -26,6 +26,12 @@ import {
 	inFootnoteText,
 	renumberFootnotes,
 } from "src/footnote";
+import {
+	citationsToFootnotes,
+	Conversion,
+	ConversionOptions,
+	footnotesToCitations,
+} from "src/footnoteConversion";
 import { openFootnotePopover } from "src/footnotePopover";
 import { citedKeys } from "src/citation";
 import { onDesktop } from "src/desktop";
@@ -291,6 +297,22 @@ export default class CitationSuitePlugin extends Plugin {
 			name: t.COMMAND_RENUMBER_FOOTNOTES,
 			editorCallback: (editor: Editor, ctx: MarkdownView | MarkdownFileInfo) => {
 				this.renumberFootnotes(editor, ctx.file);
+			},
+		});
+
+		this.addCommand({
+			id: "citations-to-footnotes",
+			name: t.COMMAND_CITATIONS_TO_FOOTNOTES,
+			editorCallback: (editor: Editor, ctx: MarkdownView | MarkdownFileInfo) => {
+				this.convertFootnotes(editor, ctx.file, "to-footnotes");
+			},
+		});
+
+		this.addCommand({
+			id: "footnotes-to-citations",
+			name: t.COMMAND_FOOTNOTES_TO_CITATIONS,
+			editorCallback: (editor: Editor, ctx: MarkdownView | MarkdownFileInfo) => {
+				this.convertFootnotes(editor, ctx.file, "to-text");
 			},
 		});
 
@@ -849,6 +871,65 @@ export default class CitationSuitePlugin extends Plugin {
 			})),
 		});
 		new Notice(t.NOTICE_FOOTNOTES_RENUMBERED);
+	}
+
+	/**
+	 * Moves the citations in the selection — or in the whole note, with nothing
+	 * selected — into footnotes, or the footnotes that hold only a citation
+	 * back into the text, and renumbers the note's footnotes, all in one
+	 * transaction: one undo puts the note back as it was. The selection is
+	 * carried over to the note as it reads afterwards.
+	 */
+	private convertFootnotes(
+		editor: Editor,
+		file: TFile | null,
+		direction: "to-footnotes" | "to-text"
+	): void {
+		const text = editor.getValue();
+		let from = editor.posToOffset(editor.getCursor("from"));
+		let to = editor.posToOffset(editor.getCursor("to"));
+		const selected = from !== to;
+		if (!selected) {
+			from = 0;
+			to = text.length;
+		}
+		const options: ConversionOptions = {
+			...this.footnoteOptions(file),
+			afterPunctuation: noteFootnoteSettings(this.settings, file?.path)
+				.footnoteAfterPunctuation,
+			keepNamed: this.settings.footnoteKeepNamed,
+		};
+		const toFootnotes = direction === "to-footnotes";
+		const cursor = editor.posToOffset(editor.getCursor("head"));
+		const conversion: Conversion = toFootnotes
+			? citationsToFootnotes(text, from, to, options, cursor)
+			: footnotesToCitations(text, from, to, options, cursor);
+		if (conversion.count === 0) {
+			new Notice(
+				toFootnotes ? t.NOTICE_NO_CITATIONS_TO_MOVE : t.NOTICE_NO_FOOTNOTES_TO_MOVE
+			);
+			return;
+		}
+		editor.transaction({
+			changes: conversion.changes.map((change) => ({
+				from: editor.offsetToPos(change.from),
+				to: editor.offsetToPos(change.to),
+				text: change.text,
+			})),
+		});
+		// One change spans everything between the first citation moved and the
+		// last footnote's text, and would take a cursor inside it to its end.
+		if (selected) {
+			editor.setSelection(
+				editor.offsetToPos(conversion.selection.from),
+				editor.offsetToPos(conversion.selection.to)
+			);
+		} else {
+			editor.setCursor(editor.offsetToPos(conversion.cursor));
+		}
+		new Notice(
+			`${toFootnotes ? t.NOTICE_CITATIONS_TO_FOOTNOTES : t.NOTICE_FOOTNOTES_TO_CITATIONS} ${conversion.count}`
+		);
 	}
 
 	/**

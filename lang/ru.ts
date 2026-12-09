@@ -13,6 +13,8 @@ export default {
 	COMMAND_INSERT_CITATION: "Вставить ссылку на источник",
 	COMMAND_INSERT_FOOTNOTE: "Вставить сноску без ссылки на источник",
 	COMMAND_RENUMBER_FOOTNOTES: "Пронумеровать сноски по порядку",
+	COMMAND_CITATIONS_TO_FOOTNOTES: "Перенести ссылки на источники из текста в сноски",
+	COMMAND_FOOTNOTES_TO_CITATIONS: "Перенести ссылки на источники из сносок в текст",
 	COMMAND_NOTE_FOOTNOTE_SETTINGS: "Настройки сносок для текущей заметки",
 	COMMAND_SHOW_BIBLIOGRAPHY: "Показать список литературы",
 	COMMAND_SHOW_CHANGELOG: "Посмотреть список изменений",
@@ -29,6 +31,11 @@ export default {
 	NOTICE_NO_FOOTNOTES: "В этой заметке нет сносок.",
 	NOTICE_FOOTNOTES_IN_ORDER: "Сноски уже пронумерованы по порядку.",
 	NOTICE_FOOTNOTES_RENUMBERED: "Сноски пронумерованы по порядку.",
+	// Число дописывается после строки.
+	NOTICE_CITATIONS_TO_FOOTNOTES: "Ссылок перенесено в сноски:",
+	NOTICE_FOOTNOTES_TO_CITATIONS: "Сносок перенесено в текст:",
+	NOTICE_NO_CITATIONS_TO_MOVE: "В заметке или выделенном фрагменте нет ссылок на источники, которые можно перенести в сноски.",
+	NOTICE_NO_FOOTNOTES_TO_MOVE: "В заметке или выделенном фрагменте нет сносок, состоящих только из ссылки на источник.",
 	NOTICE_NOTE_FOOTNOTES_RESET: "Настройки сносок всех заметок сброшены до общих настроек.",
 
 	// ─── Настройки ───────────────────────────────────────────────────────────
@@ -72,6 +79,8 @@ export default {
 	SETTING_FOOTNOTE_PREFIX_DESC: "Добавляется к метке сноски перед номером — например, n превращает [^1] в [^n1].",
 	SETTING_FOOTNOTE_SUFFIX_NAME: "Текст после номера сноски",
 	SETTING_FOOTNOTE_SUFFIX_DESC: "Добавляется к метке сноски после номера — например, -cite превращает [^1] в [^1-cite].",
+	SETTING_FOOTNOTE_AFTER_PUNCTUATION_NAME: "Ставить знак сноски после знака препинания",
+	SETTING_FOOTNOTE_AFTER_PUNCTUATION_DESC: "Когда команда переносит ссылки из текста в сноски, знак сноски встаёт после точки или запятой, как его ставит Pandoc (текст.[^1]). Если выключить, он встанет перед ними (текст[^1]), как того требуют некоторые типографские традиции.",
 	SETTING_FOOTNOTE_KEEP_NAMED_NAME: "Не редактировать именованные сноски при перенумерации",
 	SETTING_FOOTNOTE_KEEP_NAMED_DESC: "Команда, которая исправляет нумерацию сносок, не будет редактировать именованные сноски. Например, сноска [^kuhn] не будет отредактирована.",
 	SETTING_FOOTNOTE_POPOVER_NAME: "Открывать текст новой сноски во всплывающем окне",

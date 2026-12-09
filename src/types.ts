@@ -129,6 +129,12 @@ export interface CitationSuiteSettings {
 	footnotePrefix: string;
 	/** Text after the number in a footnote's label. */
 	footnoteSuffix: string;
+	/**
+	 * Put a footnote's anchor after the punctuation that follows it,
+	 * `word.[^1]`, rather than before it, `word[^1].`, when citations are moved
+	 * into footnotes. See `src/footnoteConversion.ts`.
+	 */
+	footnoteAfterPunctuation: boolean;
 	/** Leave named footnotes, such as `[^kuhn]`, as they are when renumbering. */
 	footnoteKeepNamed: boolean;
 	/**
@@ -187,6 +193,8 @@ export const DEFAULT_SETTINGS: CitationSuiteSettings = {
 	footnoteNumbering: "arabic",
 	footnotePrefix: "",
 	footnoteSuffix: "",
+	// Where pandoc puts a note style's notes.
+	footnoteAfterPunctuation: true,
 	footnoteKeepNamed: false,
 	// What Obsidian's own "Insert footnote" command does.
 	footnotePopover: true,
@@ -200,7 +208,8 @@ export const DEFAULT_SETTINGS: CitationSuiteSettings = {
 
 /**
  * The footnote settings a note can have of its own, which are the ones that say
- * what a new footnote looks like and whether a citation goes into one. How the
+ * what a new footnote looks like, where its anchor stands, and whether a
+ * citation goes into one. How the
  * text is opened, and what renumbering leaves alone, are the reader's habits
  * rather than a note's, and stay in the settings alone.
  */
@@ -210,6 +219,7 @@ export const NOTE_FOOTNOTE_KEYS = [
 	"footnoteNumbering",
 	"footnotePrefix",
 	"footnoteSuffix",
+	"footnoteAfterPunctuation",
 ] as const;
 
 export type NoteFootnoteKey = (typeof NOTE_FOOTNOTE_KEYS)[number];
