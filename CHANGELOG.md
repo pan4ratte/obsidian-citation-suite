@@ -3,15 +3,15 @@
 
 ## 2.5.0
 
-### New options
+### New features
 
-* **Rendering quotes and paragraphs inside footnotes as in Pandoc.** Quotes and paragraphs inside footnotes are now rendered in Live Preview the same way as in Reading view and in a Pandoc export. Obsidian used to render a quote in a footnote as text with a `>`, and a paragraph indented a space further than usual as code. The option is on by default.
-* **Moving citations into footnotes and back.** Two new commands move every citation in the note or the selection from the text into footnotes and from footnotes into the text, placing spaces and punctuation by the rules of each, and renumber the footnotes. Whether the footnote mark goes after punctuation or before it is set by a new setting, which can also be set for a single note.
+* **Moving citations into footnotes and back.** Two new commands move every citation in the note (or in the selected text) from the text into footnotes and back. Spaces and punctuation are placed automatically, by the rules for each variant that you set in the settings.
+* **Rendering quotes and paragraphs nested in footnotes as in Pandoc.** Quotes and paragraphs inside footnotes are now rendered in Live Preview the same way as in Reading view and in a Pandoc export. Obsidian used to render a quote in a footnote as text with a `>`, and a paragraph indented a space further than usual as code. The option is on by default in the settings.
 
 
 ## 2.4.0
 
-### New options
+### New features
 
 * **Selecting sources in the open Zotero collection.** If the collection open in Zotero holds any of the sources the note cites, the source selection menu (in the bibliography pane) offers to select the sources in that collection.
 
@@ -40,7 +40,7 @@
 
 ## 2.3.0
 
-### New options
+### New features
 
 * **Replacing changed citation keys.** If Better BibTeX gave a source a new key and the note still cites the old one, the "Bibliography" tab shows both keys and replaces the old ones with one button, and a new command does the same in every note. The tooltip on the underlined key names the new key.
 * **Citations with the author in the text.** Citations without square brackets are formatted the way Pandoc formats them: `@doe2020 says` reads "Doe (2020) says", and `@doe2020 [p. 33] says` reads "Doe (2020, p. 33) says". Such citations count only if your library has a source with that key, so mentions like `@name` stay as they are.
@@ -54,7 +54,7 @@
 
 ## 2.2.0
 
-### New options
+### New features
 
 * **Choosing the library when selecting sources in Zotero.** Where the note's sources are spread over several Zotero libraries, the select button opens a menu naming them, each with the number of sources it holds, and the sources in the chosen library are selected.
 
@@ -66,7 +66,7 @@
 
 ## 2.1.0
 
-### New options
+### New features
 
 * **Building the bibliography from embedded notes.** The bibliography pane now counts the sources cited in embedded notes (`![[note]]`, a heading's section or a block included) — where the embed stands, and however deep embeds are nested.
 * **Selecting every source in Zotero.** A new button in the bibliography pane selects all of the note's sources in Zotero's window. Zotero shows one library at a time, so where the sources are spread over several libraries, those in the library holding the most of them are selected.
@@ -96,7 +96,7 @@
 
 ## 1.2.0
 
-### New options
+### New features
 
 * **Citation preview that takes the note's context into account.** Citations are now formatted just as they will look after the note is exported: a repeated citation of a source is written in its short form or as "Ibid." if the style says so, and numbered styles number sources in order of first citation, just as the bibliography does.
 * **Unknown citation keys are marked.** A key Zotero has no source for — one with a typo, say — is underlined with a wavy line in every view mode, even with no preview style chosen. The marking can be turned off in the settings.
@@ -112,7 +112,7 @@
 
 ## 1.1.0
 
-### New options
+### New features
 
 * **Footnote settings for a single note.** Putting citations in footnotes, where the footnote text goes, the numbering and the text before and after the number can now be set for one note — with the "Footnote settings for the current note" command or from the note's context menu. The "Reset to general settings" button gives the note the plugin's general settings back, and the "Reset the footnote settings of every note" option does it for every note at once after confirmation.
 * **Popup for footnotes.** The text of a new footnote can now optionally open in a popup, so there is no need to scroll the page. This can be turned off in the settings, and the cursor position after a footnote is created can then be set (after the footnote anchor or in its text).

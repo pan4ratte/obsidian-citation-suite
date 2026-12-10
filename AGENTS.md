@@ -278,7 +278,7 @@ appearing on someone's screen.
   The same rule, for the same reason: a release note written in English first
   reads like a translation in Russian. Keep them line for line — the same
   versions, in the same order, with the same headings
-  (`### Новые опции` / `### New options`,
+  (`### Новые функции` / `### New features`,
   `### Улучшения и исправления багов` /
   `### Enhancements and bug fixes`) and the same bullets in the same
   order. Version numbers, code spans and the markdown itself are not translated.
